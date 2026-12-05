@@ -1,0 +1,25 @@
+// Cloudflare Worker de EvoHealth: sirve la web (public/) y la API (src/worker.ts) con la base D1.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "evohealth",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/p/*", "/coach", "/coach/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "evohealth",
+      // Se rellena tras `npx wrangler d1 create evohealth` (ver README).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "MARCA": "EvoHealth"
+  }
+  // Secretos (npx wrangler secret put …): COACH_TOKEN, CODIGO_SAL, PANEL_WEBHOOK_URL, PANEL_WEBHOOK_SECRET
+}
