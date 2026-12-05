@@ -62,12 +62,10 @@ Ninguna pantalla tiene colores escritos a mano. Con el kit de EvoHealth: cambia 
 
 ## Puesta en marcha (una vez)
 
-1. **Cloudflare** (la misma cuenta de Método Health):
-   - `npx wrangler d1 create evohealth` → copia el `database_id` en `wrangler.jsonc`.
-   - Secretos: `npx wrangler secret put COACH_TOKEN` (una frase larga), `CODIGO_SAL` (otra), y si quieres
-     el webhook, `PANEL_WEBHOOK_URL` y `PANEL_WEBHOOK_SECRET`.
-2. **GitHub** → Settings → Secrets → Actions: `CLOUDFLARE_API_TOKEN` (permisos Workers Scripts y D1: Editar)
-   y `CLOUDFLARE_ACCOUNT_ID`.
+1. **Cloudflare**: la base D1 `evohealth` ya está creada (05/12/2026) y su id está en `wrangler.jsonc`.
+2. **GitHub** → Settings → Secrets → Actions → `CLOUDFLARE_API_TOKEN` (token con Workers Scripts: Editar y
+   D1: Editar). Opcionales: `CLOUDFLARE_ACCOUNT_ID`, `COACH_TOKEN` (vista coach), `PANEL_WEBHOOK_URL` y
+   `PANEL_WEBHOOK_SECRET`. La sal de los códigos (`CODIGO_SAL`) la crea «Desplegar» la primera vez y no se cambia.
 3. **Publicar**: GitHub → Actions → «Desplegar» → Run workflow (aplica migraciones y publica).
 4. **Dominio** (opcional): en Cloudflare, Workers → evohealth → Settings → Domains → p. ej. `app.evohealth.es`.
 

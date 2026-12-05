@@ -13,8 +13,8 @@
     {
       "binding": "DB",
       "database_name": "evohealth",
-      // Se rellena tras `npx wrangler d1 create evohealth` (ver README).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Base creada en la cuenta de Cloudflare de Alfre el 05/12/2026.
+      "database_id": "0da14151-e9da-4c7b-adb6-bc372e8e8b74",
       "migrations_dir": "migrations"
     }
   ],
