@@ -1,0 +1,43 @@
+/* ============================================================
+   🎨 TEMA DE MARCA EVOHEALTH — el ÚNICO archivo que hay que tocar
+   para cambiar colores y tipografías. Ninguna pantalla lleva
+   colores escritos a mano: todo sale de estas variables.
+   PROVISIONAL hasta recibir el kit de marca de EvoHealth.
+   Logo: public/marca/logo.svg · Iconos: public/marca/icono-*.png
+   ============================================================ */
+
+/* Tipografías: cuando lleguen las de la marca, deja los .woff2 en
+   public/fuentes/ y descomenta estos @font-face.
+@font-face{font-family:"EvoDisplay";src:url(/fuentes/display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"EvoTexto";src:url(/fuentes/texto.woff2) format("woff2");font-weight:300 800;font-display:swap}
+*/
+
+:root{
+  --font-display:"EvoDisplay", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body:"EvoTexto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display-weight:800;
+  --display-tracking:-.01em;
+
+  /* Paleta provisional: carbón + verde evolución + arena */
+  --bg:#F5F3EE;          /* fondo */
+  --surface:#FFFFFF;     /* tarjetas */
+  --ink:#141A17;         /* texto */
+  --muted:#5E6A63;       /* texto secundario */
+  --line:#E3E0D8;        /* bordes */
+  --brand:#141A17;       /* bloque principal (hero, navegación activa) */
+  --brand-ink:#F5F3EE;   /* texto sobre --brand */
+  --accent:#2F7D5B;      /* botones, enlaces, progreso */
+  --accent-ink:#FFFFFF;  /* texto sobre --accent */
+  --accent-soft:#E2F0E8; /* fondos suaves del acento */
+  --highlight:#C9A45C;   /* detalles (arena/oro) */
+  --ok:#2F7D5B; --warn:#B7791F; --danger:#B4432F;
+  --shadow:0 1px 2px rgba(20,26,23,.05),0 6px 18px rgba(20,26,23,.06);
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E1311; --surface:#161D1A; --ink:#ECEAE4; --muted:#A3ADA7; --line:#243029;
+    --brand:#1E2925; --brand-ink:#ECEAE4; --accent:#5DBB8C; --accent-ink:#0E1311; --accent-soft:#18332A;
+    --highlight:#D9B872; --shadow:none;
+  }
+}
